@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 440" font-family="Inter, 'Segoe UI', 'DejaVu Sans', Arial, sans-serif">
+<defs><marker id="ar-ink" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#0f172a"/></marker><marker id="ar-muted" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker><marker id="ar-c1" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#ea580c"/></marker><marker id="ar-c2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#2563eb"/></marker><marker id="ar-c3" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#16a34a"/></marker><marker id="ar-c4" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#0d9488"/></marker><marker id="ar-c5" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e11d48"/></marker><marker id="ar-c6" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#7c3aed"/></marker><marker id="ar-c7" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#d97706"/></marker><marker id="ar-c8" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#db2777"/></marker></defs>
+<line x1="110.0" y1="370.0" x2="1180.0" y2="370.0" stroke="#cbd5e1" stroke-width="1"/>
+<text x="96.0" y="376.0" text-anchor="end" font-size="17" font-weight="400" fill="#475569">40</text>
+<line x1="110.0" y1="310.0" x2="1180.0" y2="310.0" stroke="#cbd5e1" stroke-width="1"/>
+<text x="96.0" y="316.0" text-anchor="end" font-size="17" font-weight="400" fill="#475569">50</text>
+<line x1="110.0" y1="250.0" x2="1180.0" y2="250.0" stroke="#cbd5e1" stroke-width="1"/>
+<text x="96.0" y="256.0" text-anchor="end" font-size="17" font-weight="400" fill="#475569">60</text>
+<line x1="110.0" y1="190.0" x2="1180.0" y2="190.0" stroke="#cbd5e1" stroke-width="1"/>
+<text x="96.0" y="196.0" text-anchor="end" font-size="17" font-weight="400" fill="#475569">70</text>
+<line x1="110.0" y1="130.0" x2="1180.0" y2="130.0" stroke="#cbd5e1" stroke-width="1"/>
+<text x="96.0" y="136.0" text-anchor="end" font-size="17" font-weight="400" fill="#475569">80</text>
+<line x1="110.0" y1="70.0" x2="1180.0" y2="70.0" stroke="#cbd5e1" stroke-width="1"/>
+<text x="96.0" y="76.0" text-anchor="end" font-size="17" font-weight="400" fill="#475569">90</text>
+<text x="20.0" y="46.0" text-anchor="start" font-size="17" font-weight="700" fill="#475569">SCHED_FIFO priority</text>
+<text x="310.0" y="40.0" text-anchor="middle" font-size="24" font-weight="800" fill="#0f172a">default</text>
+<rect x="150.0" y="110.0" width="320.0" height="40.0" rx="20" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
+<text x="310.0" y="137.0" text-anchor="middle" font-size="19" font-weight="800" fill="#e11d48">interlock · 80</text>
+<rect x="150.0" y="230.0" width="320.0" height="40.0" rx="20" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="310.0" y="257.0" text-anchor="middle" font-size="19" font-weight="800" fill="#d97706">GUI, busy · 60</text>
+<rect x="150.0" y="290.0" width="320.0" height="40.0" rx="20" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
+<text x="310.0" y="317.0" text-anchor="middle" font-size="19" font-weight="800" fill="#db2777">CAN IRQ thread · 50</text>
+<text x="840.0" y="40.0" text-anchor="middle" font-size="24" font-weight="800" fill="#0f172a">fixed</text>
+<rect x="680.0" y="110.0" width="320.0" height="40.0" rx="20" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
+<text x="840.0" y="137.0" text-anchor="middle" font-size="19" font-weight="800" fill="#e11d48">interlock · 80</text>
+<rect x="680.0" y="170.0" width="320.0" height="40.0" rx="20" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
+<text x="840.0" y="197.0" text-anchor="middle" font-size="19" font-weight="800" fill="#db2777">CAN IRQ thread · 70</text>
+<rect x="680.0" y="230.0" width="320.0" height="40.0" rx="20" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="840.0" y="257.0" text-anchor="middle" font-size="19" font-weight="800" fill="#d97706">GUI, busy · 60</text>
+<polyline points="480.0,310.0 510.0,310.0 510.0,130.0 484.0,130.0" fill="none" stroke="#db2777" stroke-width="3" stroke-dasharray="6 5" marker-end="url(#ar-c8)"/>
+<text x="520.0" y="268.0" text-anchor="start" font-size="17" font-weight="800" fill="#db2777">frame stuck</text>
+<text x="520.0" y="290.0" text-anchor="start" font-size="17" font-weight="400" fill="#db2777">while GUI runs</text>
+<polyline points="1010.0,190.0 1040.0,190.0 1040.0,130.0 1014.0,130.0" fill="none" stroke="#db2777" stroke-width="3" marker-end="url(#ar-c8)"/>
+<text x="1050.0" y="178.0" text-anchor="start" font-size="17" font-weight="800" fill="#db2777">wakes</text>
+<text x="1050.0" y="200.0" text-anchor="start" font-size="17" font-weight="400" fill="#db2777">the interlock</text>
+<text x="680.0" y="420.0" text-anchor="start" font-size="19" font-weight="700" fill="#0f172a" font-family="'DejaVu Sans Mono', Consolas, monospace">chrt -f -p 70 $(pgrep 'irq/.*spi0')</text>
+</svg>

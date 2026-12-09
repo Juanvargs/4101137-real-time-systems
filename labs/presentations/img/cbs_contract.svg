@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" font-family="Inter, 'Segoe UI', 'DejaVu Sans', Arial, sans-serif">
+<defs><marker id="ar-ink" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#0f172a"/></marker><marker id="ar-muted" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker><marker id="ar-c1" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#ea580c"/></marker><marker id="ar-c2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#2563eb"/></marker><marker id="ar-c3" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#16a34a"/></marker><marker id="ar-c4" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#0d9488"/></marker><marker id="ar-c5" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e11d48"/></marker><marker id="ar-c6" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#7c3aed"/></marker><marker id="ar-c7" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#d97706"/></marker><marker id="ar-c8" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#db2777"/></marker></defs>
+<defs><pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#fff"/><rect width="4" height="10" fill="#cbd5e1"/></pattern></defs>
+<rect x="40.0" y="24.0" width="1120.0" height="104.0" rx="12" fill="#0f172a" stroke="#0f172a" stroke-width="0"/>
+<text x="64.0" y="64.0" text-anchor="start" font-size="22" font-weight="700" fill="#f8fafc" font-family="'DejaVu Sans Mono', 'Courier New', monospace">taskset -c 3 \</text>
+<text x="64.0" y="106.0" text-anchor="start" font-size="18" font-weight="700" fill="#f8fafc" font-family="'DejaVu Sans Mono', 'Courier New', monospace">chrt -d --sched-runtime 2000000 --sched-deadline 10000000 --sched-period 10000000 0 ./pump_loop</text>
+<line x1="64.0" y1="72.0" x2="222.9" y2="72.0" stroke="#2563eb" stroke-width="3"/>
+<line x1="143.5" y1="132.0" x2="143.5" y2="166.0" stroke="#cbd5e1" stroke-width="2"/>
+<text x="143.5" y="190.0" text-anchor="middle" font-size="18" font-weight="700" fill="#2563eb">1. pin first</text>
+<text x="143.5" y="212.0" text-anchor="middle" font-size="16" font-weight="400" fill="#475569">core 3, isolated</text>
+<line x1="150.7" y1="114.0" x2="399.9" y2="114.0" stroke="#e11d48" stroke-width="3"/>
+<line x1="275.3" y1="132.0" x2="275.3" y2="166.0" stroke="#cbd5e1" stroke-width="2"/>
+<text x="275.3" y="190.0" text-anchor="middle" font-size="18" font-weight="700" fill="#e11d48">2 ms of CPU</text>
+<text x="275.3" y="212.0" text-anchor="middle" font-size="16" font-weight="400" fill="#475569">Q, in ns</text>
+<line x1="410.8" y1="114.0" x2="681.7" y2="114.0" stroke="#94a3b8" stroke-width="3"/>
+<line x1="546.2" y1="132.0" x2="546.2" y2="166.0" stroke="#cbd5e1" stroke-width="2"/>
+<text x="546.2" y="190.0" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">done within 10 ms</text>
+<text x="546.2" y="212.0" text-anchor="middle" font-size="16" font-weight="400" fill="#475569">D</text>
+<line x1="692.5" y1="114.0" x2="941.7" y2="114.0" stroke="#94a3b8" stroke-width="3"/>
+<line x1="817.1" y1="132.0" x2="817.1" y2="166.0" stroke="#cbd5e1" stroke-width="2"/>
+<text x="817.1" y="190.0" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">every 10 ms</text>
+<text x="817.1" y="212.0" text-anchor="middle" font-size="16" font-weight="400" fill="#475569">T</text>
+<text x="40.0" y="274.0" text-anchor="start" font-size="19" font-weight="700" fill="#0f172a">admission control: the kernel adds up every reservation on these cores</text>
+<text x="246.0" y="322.0" text-anchor="end" font-size="17" font-weight="700" fill="#475569">already</text>
+<text x="246.0" y="342.0" text-anchor="end" font-size="17" font-weight="700" fill="#475569">reserved</text>
+<rect x="260.0" y="300.0" width="148.0" height="52.0" rx="4" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
+<text x="334.0" y="332.0" text-anchor="middle" font-size="17" font-weight="700" fill="#e11d48">pump 20 %</text>
+<rect x="408.0" y="300.0" width="296.0" height="52.0" rx="4" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+<text x="556.0" y="332.0" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">others 40 %</text>
+<rect x="704.0" y="300.0" width="333.0" height="52.0" rx="4" fill="url(#hatch)" stroke="#e11d48" stroke-width="2" stroke-dasharray="8 5"/>
+<rect x="748.4" y="312.0" width="150.0" height="28.0" rx="4" fill="#fff" stroke="none" stroke-width="0"/>
+<text x="823.4" y="332.0" text-anchor="middle" font-size="17" font-weight="700" fill="#e11d48">new 45 %</text>
+<line x1="963.0" y1="288.0" x2="963.0" y2="364.0" stroke="#e11d48" stroke-width="3"/>
+<text x="963.0" y="384.0" text-anchor="middle" font-size="16" font-weight="700" fill="#e11d48">95 % cap</text>
+<text x="1160.0" y="322.0" text-anchor="end" font-size="18" font-weight="800" fill="#e11d48">refused:</text>
+<text x="1160.0" y="344.0" text-anchor="end" font-size="18" font-weight="800" fill="#e11d48">EBUSY</text>
+<text x="40.0" y="424.0" text-anchor="start" font-size="18" font-weight="400" fill="#0f172a">runtime ≤ deadline ≤ period, in nanoseconds. Week 6's utilisation test, run at syscall time.</text>
+</svg>

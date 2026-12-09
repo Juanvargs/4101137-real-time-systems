@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" font-family="Inter, 'Segoe UI', 'DejaVu Sans', Arial, sans-serif">
+<defs><marker id="ar-ink" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#0f172a"/></marker><marker id="ar-muted" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker><marker id="ar-c1" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#ea580c"/></marker><marker id="ar-c2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#2563eb"/></marker><marker id="ar-c3" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#16a34a"/></marker><marker id="ar-c4" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#0d9488"/></marker><marker id="ar-c5" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e11d48"/></marker><marker id="ar-c6" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#7c3aed"/></marker><marker id="ar-c7" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#d97706"/></marker><marker id="ar-c8" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#db2777"/></marker></defs>
+<text x="40.0" y="40.0" text-anchor="start" font-size="20" font-weight="700" fill="#0f172a">who goes first on core 3</text>
+<rect x="40.0" y="70.0" width="500.0" height="70.0" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="290.0" y="101.0" text-anchor="middle" font-size="21" font-weight="700" fill="#d97706">FIFO 95 · someone's service</text>
+<text x="290.0" y="124.0" text-anchor="middle" font-size="17" font-weight="400" fill="#475569">an installer default, a typo, a toolkit</text>
+<line x1="290.0" y1="146.0" x2="290.0" y2="178.0" stroke="#0f172a" stroke-width="3" marker-end="url(#ar-ink)"/>
+<text x="306.0" y="168.0" text-anchor="start" font-size="17" font-weight="700" fill="#0f172a">runs first, for as long as it wants</text>
+<rect x="40.0" y="186.0" width="500.0" height="70.0" rx="10" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
+<text x="290.0" y="217.0" text-anchor="middle" font-size="21" font-weight="700" fill="#e11d48">FIFO 90 · pump loop</text>
+<text x="290.0" y="240.0" text-anchor="middle" font-size="17" font-weight="400" fill="#475569">reviewed, measured, 1.1 ms every 10 ms</text>
+<line x1="290.0" y1="262.0" x2="290.0" y2="294.0" stroke="#0f172a" stroke-width="3" marker-end="url(#ar-ink)"/>
+<rect x="40.0" y="302.0" width="500.0" height="56.0" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+<text x="290.0" y="336.3" text-anchor="middle" font-size="19" font-weight="700" fill="#0f172a">normal tasks: GUI, routing</text>
+<text x="640.0" y="40.0" text-anchor="start" font-size="20" font-weight="700" fill="#0f172a">what core 3 gives each, every second</text>
+<rect x="640.0" y="120.0" width="494.0" height="64.0" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="660.0" y="161.0" text-anchor="start" font-size="21" font-weight="700" fill="#d97706">the service: 95 %</text>
+<rect x="1134.0" y="120.0" width="26.0" height="64.0" rx="0" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+<line x1="1147.0" y1="184.0" x2="1147.0" y2="220.0" stroke="#475569" stroke-width="2"/>
+<text x="1160.0" y="242.0" text-anchor="end" font-size="17" font-weight="400" fill="#475569">5 % kept for normal tasks</text>
+<text x="640.0" y="310.0" text-anchor="start" font-size="26" font-weight="800" fill="#e11d48">pump loop: 0 ms</text>
+<text x="640.0" y="346.0" text-anchor="start" font-size="19" font-weight="400" fill="#0f172a">a priority says who goes first,</text>
+<text x="640.0" y="372.0" text-anchor="start" font-size="19" font-weight="400" fill="#0f172a">not how much anyone gets</text>
+</svg>

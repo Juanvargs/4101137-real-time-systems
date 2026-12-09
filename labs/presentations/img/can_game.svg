@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1178 220" font-family="Inter, 'Segoe UI', 'DejaVu Sans', Arial, sans-serif">
+<defs><marker id="ar-ink" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#0f172a"/></marker><marker id="ar-muted" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker><marker id="ar-c1" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#ea580c"/></marker><marker id="ar-c2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#2563eb"/></marker><marker id="ar-c3" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#16a34a"/></marker><marker id="ar-c4" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#0d9488"/></marker><marker id="ar-c5" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e11d48"/></marker><marker id="ar-c6" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#7c3aed"/></marker><marker id="ar-c7" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#d97706"/></marker><marker id="ar-c8" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#db2777"/></marker></defs>
+<rect x="10.0" y="10.0" width="214.0" height="200.0" rx="18" fill="#ede9fe" stroke="#7c3aed" stroke-width="3"/>
+<text x="117.0" y="104.0" text-anchor="middle" font-size="80" font-weight="800" fill="#7c3aed">A</text>
+<text x="117.0" y="172.0" text-anchor="middle" font-size="21" font-weight="800" fill="#0f172a" font-family="'DejaVu Sans Mono', Consolas, monospace">000 0001 0010</text>
+<rect x="246.0" y="10.0" width="214.0" height="200.0" rx="18" fill="#ede9fe" stroke="#7c3aed" stroke-width="3"/>
+<text x="353.0" y="104.0" text-anchor="middle" font-size="80" font-weight="800" fill="#7c3aed">B</text>
+<text x="353.0" y="172.0" text-anchor="middle" font-size="21" font-weight="800" fill="#0f172a" font-family="'DejaVu Sans Mono', Consolas, monospace">001 0000 0000</text>
+<rect x="482.0" y="10.0" width="214.0" height="200.0" rx="18" fill="#ede9fe" stroke="#7c3aed" stroke-width="3"/>
+<text x="589.0" y="104.0" text-anchor="middle" font-size="80" font-weight="800" fill="#7c3aed">C</text>
+<text x="589.0" y="172.0" text-anchor="middle" font-size="21" font-weight="800" fill="#0f172a" font-family="'DejaVu Sans Mono', Consolas, monospace">000 0001 1000</text>
+<rect x="718.0" y="10.0" width="214.0" height="200.0" rx="18" fill="#ede9fe" stroke="#7c3aed" stroke-width="3"/>
+<text x="825.0" y="104.0" text-anchor="middle" font-size="80" font-weight="800" fill="#7c3aed">D</text>
+<text x="825.0" y="172.0" text-anchor="middle" font-size="21" font-weight="800" fill="#0f172a" font-family="'DejaVu Sans Mono', Consolas, monospace">000 0001 0000</text>
+<rect x="954.0" y="10.0" width="214.0" height="200.0" rx="18" fill="#ede9fe" stroke="#7c3aed" stroke-width="3"/>
+<text x="1061.0" y="104.0" text-anchor="middle" font-size="80" font-weight="800" fill="#7c3aed">E</text>
+<text x="1061.0" y="172.0" text-anchor="middle" font-size="21" font-weight="800" fill="#0f172a" font-family="'DejaVu Sans Mono', Consolas, monospace">000 1100 0000</text>
+</svg>

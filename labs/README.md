@@ -19,5 +19,5 @@ bring-ups. Before week 1: [setup.md](setup.md).
 | 9 | [deck](presentations/09_preempt_rt.md) | [PREEMPT_RT: Linux enters the loop](lab09_preempt_rt.md) | [SOP-09](sops/sop09_preempt_rt.md) |
 | 10 | [deck](presentations/10_deadline_isolation.md) | [SCHED_DEADLINE and isolation: the dress rehearsal](lab10_deadline_isolation.md) | [SOP-09](sops/sop09_preempt_rt.md), §5 |
 | 11 | [deck](presentations/11_kickoff.md) | [SoilSense Hub kickoff](lab11_kickoff.md) (covers checkpoints and demo day) | — |
-| 12 | [deck](presentations/12_can.md) | Checkpoint 1 | [SOP-12](sops/sop12_can.md) |
+| 12 | [deck](presentations/12_can.md) · [explorable](explorables/can_bus.html) | Checkpoint 1 | [SOP-12](sops/sop12_can.md) |
 | 13–14 | — | Checkpoint 2 · demo day | — |

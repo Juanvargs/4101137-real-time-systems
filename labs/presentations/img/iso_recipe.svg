@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" font-family="Inter, 'Segoe UI', 'DejaVu Sans', Arial, sans-serif">
+<defs><marker id="ar-ink" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#0f172a"/></marker><marker id="ar-muted" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker><marker id="ar-c1" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#ea580c"/></marker><marker id="ar-c2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#2563eb"/></marker><marker id="ar-c3" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#16a34a"/></marker><marker id="ar-c4" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#0d9488"/></marker><marker id="ar-c5" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e11d48"/></marker><marker id="ar-c6" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#7c3aed"/></marker><marker id="ar-c7" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#d97706"/></marker><marker id="ar-c8" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#db2777"/></marker></defs>
+<rect x="40.0" y="20.0" width="840.0" height="420.0" rx="14" fill="#fff" stroke="#475569" stroke-width="2"/>
+<rect x="40.0" y="20.0" width="840.0" height="56.0" rx="14" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+<text x="64.0" y="56.0" text-anchor="start" font-size="22" font-weight="800" fill="#0f172a">ADR-004 · the pump loop's runtime recipe</text>
+<text x="64.0" y="112.0" font-size="17" font-weight="700" fill="#475569" font-family="'DejaVu Sans Mono', 'Courier New', monospace" xml:space="preserve"># kernel command line, one reboot</text>
+<text x="64.0" y="142.0" font-size="17" font-weight="700" fill="#0f172a" font-family="'DejaVu Sans Mono', 'Courier New', monospace" xml:space="preserve">isolcpus=3 nohz_full=3 rcu_nocbs=3</text>
+<rect x="744.0" y="120.0" width="116.0" height="30.0" rx="15" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+<text x="802.0" y="141.0" text-anchor="middle" font-size="16" font-weight="700" fill="#7c3aed">row 5</text>
+<text x="64.0" y="176.0" font-size="17" font-weight="700" fill="#475569" font-family="'DejaVu Sans Mono', 'Courier New', monospace" xml:space="preserve"># every device interrupt off core 3</text>
+<text x="64.0" y="206.0" font-size="17" font-weight="700" fill="#0f172a" font-family="'DejaVu Sans Mono', 'Courier New', monospace" xml:space="preserve">echo 0-2 &gt; /proc/irq/N/smp_affinity_list</text>
+<rect x="744.0" y="184.0" width="116.0" height="30.0" rx="15" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+<text x="802.0" y="205.0" text-anchor="middle" font-size="16" font-weight="700" fill="#ea580c">row 6</text>
+<text x="64.0" y="240.0" font-size="17" font-weight="700" fill="#475569" font-family="'DejaVu Sans Mono', 'Courier New', monospace" xml:space="preserve"># the loop: pin, then contract</text>
+<text x="64.0" y="270.0" font-size="17" font-weight="700" fill="#0f172a" font-family="'DejaVu Sans Mono', 'Courier New', monospace" xml:space="preserve">taskset -c 3 chrt -d --sched-runtime 2000000 \</text>
+<rect x="744.0" y="248.0" width="116.0" height="30.0" rx="15" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="802.0" y="269.0" text-anchor="middle" font-size="16" font-weight="700" fill="#16a34a">rows 3, 5</text>
+<text x="64.0" y="304.0" font-size="17" font-weight="700" fill="#0f172a" font-family="'DejaVu Sans Mono', 'Courier New', monospace" xml:space="preserve">  --sched-deadline 10000000 --sched-period 10000000 \</text>
+<text x="64.0" y="338.0" font-size="17" font-weight="700" fill="#0f172a" font-family="'DejaVu Sans Mono', 'Courier New', monospace" xml:space="preserve">  0 ./pump_loop</text>
+<text x="64.0" y="398.0" text-anchor="start" font-size="18" font-weight="700" fill="#0f172a">measured: 0 misses · max jitter ____ µs, 5 min</text>
+<rect x="744.0" y="376.0" width="116.0" height="30.0" rx="15" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+<text x="802.0" y="397.0" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">row 6</text>
+<circle cx="1030" cy="170" r="78" fill="#fff" stroke="#0f172a" stroke-width="6"/>
+<rect x="1016.0" y="66.0" width="28.0" height="20.0" rx="4" fill="#0f172a" stroke="#0f172a" stroke-width="0"/>
+<path d="M1030 170 L1030 92 A78 78 0 0 1 1104.2 145.9 Z" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<line x1="1030.0" y1="170.0" x2="1080.0" y2="130.0" stroke="#0f172a" stroke-width="5"/>
+<text x="1030.0" y="290.0" text-anchor="middle" font-size="21" font-weight="800" fill="#0f172a">Edwin's bar:</text>
+<text x="1030.0" y="318.0" text-anchor="middle" font-size="19" font-weight="400" fill="#0f172a">another group replays it</text>
+<text x="1030.0" y="344.0" text-anchor="middle" font-size="19" font-weight="400" fill="#0f172a">in 10 minutes</text>
+</svg>

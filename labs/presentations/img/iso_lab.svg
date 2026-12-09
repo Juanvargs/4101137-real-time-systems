@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" font-family="Inter, 'Segoe UI', 'DejaVu Sans', Arial, sans-serif">
+<defs><marker id="ar-ink" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#0f172a"/></marker><marker id="ar-muted" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker><marker id="ar-c1" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#ea580c"/></marker><marker id="ar-c2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#2563eb"/></marker><marker id="ar-c3" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#16a34a"/></marker><marker id="ar-c4" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#0d9488"/></marker><marker id="ar-c5" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e11d48"/></marker><marker id="ar-c6" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#7c3aed"/></marker><marker id="ar-c7" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#d97706"/></marker><marker id="ar-c8" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#db2777"/></marker></defs>
+<text x="90.0" y="36.0" text-anchor="start" font-size="18" font-weight="700" fill="#475569">configuration</text>
+<text x="820.0" y="36.0" text-anchor="start" font-size="18" font-weight="700" fill="#475569">interference</text>
+<text x="960.0" y="36.0" text-anchor="start" font-size="18" font-weight="700" fill="#475569">predict</text>
+<text x="610.0" y="36.0" text-anchor="middle" font-size="17" font-weight="800" fill="#16a34a">DL</text>
+<text x="664.0" y="36.0" text-anchor="middle" font-size="17" font-weight="800" fill="#2563eb">pin</text>
+<text x="718.0" y="36.0" text-anchor="middle" font-size="17" font-weight="800" fill="#7c3aed">iso</text>
+<text x="772.0" y="36.0" text-anchor="middle" font-size="17" font-weight="800" fill="#ea580c">IRQ</text>
+<rect x="40.0" y="56.0" width="1120.0" height="50.0" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+<text x="64.0" y="88.0" text-anchor="middle" font-size="20" font-weight="800" fill="#0f172a">1</text>
+<text x="90.0" y="88.0" text-anchor="start" font-size="19" font-weight="400" fill="#0f172a">FIFO 90 on core 3, quiet</text>
+<circle cx="610" cy="81" r="11" fill="#fff" stroke="#16a34a" stroke-width="2"/>
+<circle cx="664" cy="81" r="11" fill="#2563eb" stroke="#2563eb" stroke-width="2"/>
+<circle cx="718" cy="81" r="11" fill="#7c3aed" stroke="#7c3aed" stroke-width="2"/>
+<circle cx="772" cy="81" r="11" fill="#fff" stroke="#ea580c" stroke-width="2"/>
+<text x="820.0" y="88.0" text-anchor="start" font-size="18" font-weight="400" fill="#475569">—</text>
+<text x="960.0" y="88.0" text-anchor="start" font-size="18" font-weight="400" fill="#0f172a">__ misses · __ µs</text>
+<rect x="40.0" y="114.0" width="1120.0" height="50.0" rx="8" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="64.0" y="146.0" text-anchor="middle" font-size="20" font-weight="800" fill="#0f172a">2</text>
+<text x="90.0" y="146.0" text-anchor="start" font-size="19" font-weight="400" fill="#0f172a">+ a FIFO 95 hog on core 3</text>
+<circle cx="610" cy="139" r="11" fill="#fff" stroke="#16a34a" stroke-width="2"/>
+<circle cx="664" cy="139" r="11" fill="#2563eb" stroke="#2563eb" stroke-width="2"/>
+<circle cx="718" cy="139" r="11" fill="#7c3aed" stroke="#7c3aed" stroke-width="2"/>
+<circle cx="772" cy="139" r="11" fill="#fff" stroke="#ea580c" stroke-width="2"/>
+<text x="820.0" y="146.0" text-anchor="start" font-size="18" font-weight="400" fill="#475569">the hog</text>
+<text x="960.0" y="146.0" text-anchor="start" font-size="18" font-weight="400" fill="#0f172a">__ misses · __ µs</text>
+<rect x="40.0" y="172.0" width="1120.0" height="50.0" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+<text x="64.0" y="204.0" text-anchor="middle" font-size="20" font-weight="800" fill="#0f172a">3</text>
+<text x="90.0" y="204.0" text-anchor="start" font-size="19" font-weight="400" fill="#0f172a">DEADLINE 2/10 on core 3, same hog</text>
+<circle cx="610" cy="197" r="11" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="664" cy="197" r="11" fill="#2563eb" stroke="#2563eb" stroke-width="2"/>
+<circle cx="718" cy="197" r="11" fill="#7c3aed" stroke="#7c3aed" stroke-width="2"/>
+<circle cx="772" cy="197" r="11" fill="#fff" stroke="#ea580c" stroke-width="2"/>
+<text x="820.0" y="204.0" text-anchor="start" font-size="18" font-weight="400" fill="#475569">the hog</text>
+<text x="960.0" y="204.0" text-anchor="start" font-size="18" font-weight="400" fill="#0f172a">__ misses · __ µs</text>
+<rect x="40.0" y="230.0" width="1120.0" height="50.0" rx="8" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="64.0" y="262.0" text-anchor="middle" font-size="20" font-weight="800" fill="#0f172a">4</text>
+<text x="90.0" y="262.0" text-anchor="start" font-size="19" font-weight="400" fill="#0f172a">DEADLINE on shared cores 0–2</text>
+<circle cx="610" cy="255" r="11" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="664" cy="255" r="11" fill="#fff" stroke="#2563eb" stroke-width="2"/>
+<circle cx="718" cy="255" r="11" fill="#fff" stroke="#7c3aed" stroke-width="2"/>
+<circle cx="772" cy="255" r="11" fill="#fff" stroke="#ea580c" stroke-width="2"/>
+<text x="820.0" y="262.0" text-anchor="start" font-size="18" font-weight="400" fill="#475569">full</text>
+<text x="960.0" y="262.0" text-anchor="start" font-size="18" font-weight="400" fill="#0f172a">__ misses · __ µs</text>
+<rect x="40.0" y="288.0" width="1120.0" height="50.0" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+<text x="64.0" y="320.0" text-anchor="middle" font-size="20" font-weight="800" fill="#0f172a">5</text>
+<text x="90.0" y="320.0" text-anchor="start" font-size="19" font-weight="400" fill="#0f172a">DEADLINE on isolated core 3</text>
+<circle cx="610" cy="313" r="11" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="664" cy="313" r="11" fill="#2563eb" stroke="#2563eb" stroke-width="2"/>
+<circle cx="718" cy="313" r="11" fill="#7c3aed" stroke="#7c3aed" stroke-width="2"/>
+<circle cx="772" cy="313" r="11" fill="#fff" stroke="#ea580c" stroke-width="2"/>
+<text x="820.0" y="320.0" text-anchor="start" font-size="18" font-weight="400" fill="#475569">full</text>
+<text x="960.0" y="320.0" text-anchor="start" font-size="18" font-weight="400" fill="#0f172a">__ misses · __ µs</text>
+<rect x="40.0" y="346.0" width="1120.0" height="50.0" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="64.0" y="378.0" text-anchor="middle" font-size="20" font-weight="800" fill="#0f172a">6</text>
+<text x="90.0" y="378.0" text-anchor="start" font-size="19" font-weight="700" fill="#0f172a">row 5 + IRQs moved off core 3</text>
+<circle cx="610" cy="371" r="11" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="664" cy="371" r="11" fill="#2563eb" stroke="#2563eb" stroke-width="2"/>
+<circle cx="718" cy="371" r="11" fill="#7c3aed" stroke="#7c3aed" stroke-width="2"/>
+<circle cx="772" cy="371" r="11" fill="#ea580c" stroke="#ea580c" stroke-width="2"/>
+<text x="820.0" y="378.0" text-anchor="start" font-size="18" font-weight="400" fill="#475569">full</text>
+<text x="960.0" y="378.0" text-anchor="start" font-size="18" font-weight="400" fill="#0f172a">__ misses · __ µs</text>
+<text x="40.0" y="438.0" text-anchor="start" font-size="15" font-weight="400" fill="#475569">DL = SCHED_DEADLINE · pin = taskset · iso = isolcpus, nohz_full, rcu_nocbs · IRQ = interrupts moved · full = stress-ng --vm 2 + iperf3 on cores 0–2</text>
+<text x="40.0" y="464.0" text-anchor="start" font-size="18" font-weight="700" fill="#0f172a">Every row: the 10 ms loop, 5 minutes. Row 6 is the number the project inherits.</text>
+</svg>

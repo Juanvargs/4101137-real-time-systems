@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAN bus explorer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a lab instrument for students, calm and exact
+   IDEA a logic analyzer with a CAN decoder: one trace per node, the bus underneath
+   PICTURE arbitration traces that step bit by bit; then the bus as a timeline of frames
+   COLOUR course kit (theme/course.css): white, ink, teal band, palette c1–c8 for frames
+   TYPE Inter 800/400, JetBrains Mono for bits, IDs and the worked sum
+   LAYOUT teal title band; full-width arbitration figure with its controls; frame plan, figures, timeline, worked sum */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1220);--ink:light-dark(#0f172a,#e2e8f0);--muted:light-dark(#475569,#94a3b8);--line:light-dark(#cbd5e1,#2b3a52);--panel:light-dark(#f8fafc,#111a2e);--band:light-dark(#0f766e,#0f4c47);--teal:light-dark(#0f766e,#2dd4bf);--c1:light-dark(#ea580c,#fb923c);--c2:light-dark(#2563eb,#60a5fa);--c3:light-dark(#16a34a,#4ade80);--c4:light-dark(#0d9488,#2dd4bf);--c5:light-dark(#e11d48,#fb7185);--c6:light-dark(#7c3aed,#a78bfa);--c7:light-dark(#d97706,#fbbf24);--c8:light-dark(#db2777,#f472b6);--mono:'JetBrains Mono','DejaVu Sans Mono',Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,'Segoe UI',system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,44px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:var(--band);color:#fff;padding-block:clamp(20px,3vw,32px)}
+h1{font-size:clamp(32px,4.2vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px;font-weight:800}
+header p{margin:0;max-width:72ch;font-size:17px}
+h2{font-size:clamp(22px,2.4vw,28px);line-height:1.15;letter-spacing:-.01em;margin:0 0 6px;font-weight:800;text-wrap:balance}
+h3{font-size:17px;margin:22px 0 8px}
+.lede{color:var(--muted);margin:0 0 12px;max-width:78ch}
+.sep{border-top:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.bar label{display:flex;gap:8px;align-items:center;font-size:15px;color:var(--muted)}
+button,select,input{font:inherit;font-size:16px;color:var(--ink)}
+button{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer;font-weight:600}
+button:hover{border-color:var(--teal)}
+button:active{transform:translateY(1px)}
+button.go{background:var(--teal);border-color:var(--teal);color:light-dark(#fff,#04201d)}
+button.x{min-width:44px;padding:0;font-size:20px;line-height:1;color:var(--muted)}
+select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg)}
+input{min-height:40px;border:1px solid var(--line);border-radius:8px;padding:4px 8px;background:var(--bg);width:100%}
+input[type=radio]{width:22px;min-height:22px;accent-color:var(--teal)}
+input[aria-invalid=true]{border-color:var(--c5);box-shadow:0 0 0 2px color-mix(in srgb,var(--c5) 30%,transparent)}
+:focus-visible{outline:3px solid var(--c2);outline-offset:2px}
+.fig{position:relative;width:100%;min-height:120px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig>svg{fill:var(--ink);font-family:Inter,'Segoe UI',system-ui,sans-serif;font-size:14px}
+svg .m{font-family:var(--mono);font-weight:700}
+svg .mu{fill:var(--muted)}
+svg .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.status{min-height:3.2em;margin:10px 0 0;font-size:17px;max-width:80ch}
+.nodes{display:grid;grid-template-columns:repeat(auto-fill,minmax(20em,1fr));gap:10px;margin-top:14px}
+.node{display:grid;grid-template-columns:14px minmax(0,1fr) 4.5em 44px;gap:4px 8px;align-items:center;padding:10px 10px 10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.sw{width:14px;height:14px;border-radius:50%;background:var(--c)}
+.node .chip{grid-column:2/-1;font-size:14px;font-weight:600;color:var(--c)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin:8px 0 16px}
+.stat{padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.stat b{display:block;font-size:clamp(30px,4vw,40px);line-height:1.1;font-weight:800;white-space:nowrap}
+.stat span{color:var(--muted);font-size:14px}
+.meter{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:8px}
+.meter i{display:block;height:100%;background:var(--teal);transition:width .3s}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:13px;color:var(--muted);font-weight:600;white-space:nowrap}
+th.n,td.n{text-align:right}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--mono);font-size:14px}
+tr.sel{background:color-mix(in srgb,var(--teal) 10%,transparent)}
+.w-name{min-width:11em}
+.w-id{width:5.2em;font-family:var(--mono)}
+.w-num{width:5.2em;text-align:right}
+.ok{color:var(--c3);font-weight:700;white-space:nowrap}
+.bad{color:var(--c5);font-weight:700;white-space:nowrap}
+.work{font-family:var(--mono);font-size:14px;line-height:1.75;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;overflow-x:auto;white-space:pre;margin:0}
+.note{font-size:14px;color:var(--muted);margin:8px 0 0}
+@media(max-width:600px){header p{font-size:16px}.status{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.meter i{transition:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>CAN bus explorer</h1>
+<p>Real-Time Systems, week 12. Step through arbitration one bit at a time, then load a frame plan and read its bus load, each frame's worst-case response and one schedule on the wire.</p>
+</div></header>
+
+<main>
+<section class="band"><div class="wrap">
+<h2>Arbitration: the lowest ID wins, bit by bit</h2>
+<p class="lede">Every node sends and listens at once. A 0 is dominant: one node sending 0 pulls the whole bus to 0. A node that sends 1 and reads 0 stops and listens.</p>
+<div class="bar">
+<label for="arb-preset">Nodes</label>
+<select id="arb-preset"><option value="slide">Slide 9: three frames</option><option value="game">Play the bus: five cards</option><option value="plan">From the frame plan below</option></select>
+<button id="arb-back" type="button">Back</button>
+<button id="arb-next" class="go" type="button">Next bit</button>
+<button id="arb-play" type="button">Play</button>
+<button id="arb-reset" type="button">Reset</button>
+</div>
+<div class="fig" id="arb-fig" tabindex="0" aria-label="Arbitration traces; arrow keys step"><svg id="arb-svg" role="img" aria-label="Logic traces of each node and of the bus"></svg></div>
+<p class="status" id="arb-status" aria-live="polite"></p>
+<div class="nodes" id="arb-nodes"></div>
+<div class="bar"><button id="arb-add" type="button">Add a node</button></div>
+</div></section>
+
+<section class="band sep"><div class="wrap">
+<h2>Your frame plan: bus load and worst-case response</h2>
+<p class="lede">Each frame's response bound comes from the sufficient test of Davis et al. (2007), the one in the week-12 talk. Paste your ADR-P5 frames over the example; the page keeps them in this browser.</p>
+<div class="bar">
+<label for="plan-preset">Start from</label>
+<select id="plan-preset"><option value="example">Example plan</option><option value="busy">Busy bus</option><option value="badid">e-stop with a high ID</option></select>
+<label for="plan-rate">Bit rate</label>
+<select id="plan-rate"><option value="125">125 kbit/s</option><option value="250">250 kbit/s</option><option value="500">500 kbit/s</option><option value="1000">1 Mbit/s</option></select>
+<button id="plan-add" type="button">Add a frame</button>
+</div>
+<div class="figs">
+<div class="stat"><span>Bus load, ΣC/T</span><b id="sum-u"></b><div class="meter"><i id="sum-bar"></i></div></div>
+<div class="stat"><span>Longest frame, B<sub>max</sub></span><b id="sum-b"></b><span id="sum-bn"></span></div>
+<div class="stat"><span>Deadlines</span><b id="sum-m"></b><span id="sum-mn"></span></div>
+</div>
+<div class="scroll"><table id="plan">
+<thead><tr><th>Analyse</th><th>Frame</th><th>ID (hex)</th><th class="n">Bytes</th><th class="n">T (ms)</th><th class="n">D (ms)</th><th class="n">J (µs)</th><th class="n">C</th><th class="n">R bound</th><th class="n">Simulated max</th><th>Verdict</th><th></th></tr></thead>
+<tbody id="plan-body"></tbody>
+</table></div>
+<p class="note">Example values for the SoilSense bus. C is the worst case with bit stuffing, (55 + 10 s) τ for 11-bit IDs. The bound covers every schedule; the simulation shows one.</p>
+
+<h3>On the wire</h3>
+<div class="bar">
+<label for="tl-phase">Queue</label>
+<select id="tl-phase"><option value="worst">the worst case for the analysed frame</option><option value="sync">every frame at t = 0</option></select>
+<label for="tl-win">Window</label>
+<select id="tl-win"><option value="0.5">0.5 ms</option><option value="1">1 ms</option><option value="2">2 ms</option><option value="5">5 ms</option><option value="10">10 ms</option><option value="20">20 ms</option><option value="50">50 ms</option></select>
+</div>
+<div class="fig" id="tl-fig"><svg id="tl-svg" role="img" aria-label="Timeline of frames waiting and on the bus"></svg></div>
+<p class="note">Solid: on the wire. Hatched: queued, waiting for the bus. Triangles: the frame is queued.</p>
+
+<h3>The worked sum</h3>
+<pre class="work" id="work"></pre>
+</div></section>
+</main>
+
+<script>
+{
+const PAL = ['c5', 'c3', 'c2', 'c7', 'c6', 'c1', 'c8', 'c4'];
+const col = i => `var(--${PAL[i % PAL.length]})`;
+const $ = s => document.getElementById(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const hex = n => '0x' + n.toString(16).toUpperCase().padStart(3, '0');
+const parseId = s => {
+  const t = String(s).trim().replace(/^0x/i, '');
+  if (!/^[0-9a-f]{1,3}$/i.test(t)) return null;
+  const v = parseInt(t, 16);
+  return v <= 0x7FF ? v : null;
+};
+const bytes = s => Math.min(8, Math.max(0, Math.round(+s || 0)));
+const us = v => v == null ? '–' : !isFinite(v) ? '∞' : (Math.round(v * 10) / 10).toLocaleString('en-US') + ' µs';
+const ms = v => (Math.round(v * 1000) / 1000).toLocaleString('en-US') + ' ms';
+const SUB = n => String(n).split('').map(d => '₀₁₂₃₄₅₆₇₈₉'[d]).join('');
+const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+
+const ARB = {
+  slide: [['e-stop, node', '010'], ['telemetry, node', '012'], ['command, Hub', '100']],
+  game: [['A', '012'], ['B', '100'], ['C', '018'], ['D', '010'], ['E', '0C0']]
+};
+const F = (name, id, s, T, D, J = 0) => ({name, id, s, T, D, J});
+const PLANS = {
+  example: [F('e-stop, node 1', '010', 1, 100, 1), F('telemetry, node 1', '012', 8, 10, 10), F('telemetry, node 2', '013', 8, 10, 10),
+    F('valve command, Hub', '100', 2, 20, 20), F('heartbeat, Hub', '700', 1, 100, 100)],
+  busy: [F('e-stop, node 1', '010', 1, 100, 1), F('motor current', '020', 8, 1, 1), F('pressure', '030', 8, 1, 1),
+    F('flow', '040', 8, 1, 1), F('log', '600', 8, 2, 2)],
+  badid: [F('e-stop, node 1', '7F0', 1, 100, 1), F('telemetry, node 1', '012', 8, 10, 10), F('telemetry, node 2', '013', 8, 10, 10),
+    F('valve command, Hub', '100', 2, 20, 20), F('heartbeat, Hub', '700', 1, 100, 100)]
+};
+const copy = o => JSON.parse(JSON.stringify(o));
+let arb = {nodes: ARB.slide.map(([name, id]) => ({name, id})), n: 0};
+let plan = {rate: 500, frames: copy(PLANS.example), sel: 0, phase: 'worst', win: 2};
+let timer = null;
+
+function arbRun() {
+  const ids = arb.nodes.map(x => parseId(x.id)), lost = ids.map(() => -1), cols = [];
+  for (let c = 0; c < Math.min(arb.n, 12); c++) {
+    const sent = ids.map((v, i) => v === null || (lost[i] >= 0 && lost[i] < c) ? null : c === 0 ? 0 : (v >> (11 - c)) & 1);
+    const act = sent.filter(b => b !== null), bus = act.length ? Math.min(...act) : 1;
+    sent.forEach((b, i) => { if (b === 1 && bus === 0 && lost[i] < 0) lost[i] = c; });
+    cols.push({bus, sent});
+  }
+  return {ids, lost, cols};
+}
+
+function drawArb() {
+  const s = $('arb-svg'), W = s.clientWidth, N = arb.nodes.length;
+  const narrow = W < 520, lw = narrow ? 64 : 170, top = 30, rh = narrow ? 48 : 56, gap = 14;
+  const H = top + (N + 1) * rh + gap + 6;
+  $('arb-fig').style.height = H + 'px';
+  const cw = (W - lw - 4) / 12, x = c => lw + c * cw;
+  const {ids, lost, cols} = arbRun(), n = cols.length;
+  const lev = (v, y) => v ? y + 10 : y + rh - 12;
+  const trace = (vals, c0, c1, y) => {
+    let d = '';
+    for (let c = c0; c < c1; c++) d += (c === c0 ? `M${x(c)} ${lev(vals[c], y)}` : `V${lev(vals[c], y)}`) + `H${x(c + 1)}`;
+    return d;
+  };
+  let o = '';
+  for (let c = 0; c < 12; c++) {
+    o += `<text x="${x(c) + cw / 2}" y="16" text-anchor="middle" class="mu">${c ? 11 - c : (narrow ? 'S' : 'SOF')}</text>`;
+    o += `<line x1="${x(c)}" y1="${top - 4}" x2="${x(c)}" y2="${H - 4}" stroke="var(--line)"/>`;
+  }
+  o += `<line x1="${x(12)}" y1="${top - 4}" x2="${x(12)}" y2="${H - 4}" stroke="var(--line)"/>`;
+  if (n) o += `<rect x="${x(n - 1)}" y="${top - 4}" width="${cw}" height="${H - top}" fill="var(--teal)" fill-opacity=".12"/>`;
+  arb.nodes.forEach((nd, i) => {
+    const y = top + i * rh, c = col(i), out = lost[i] >= 0, bad = ids[i] === null;
+    o += `<rect x="${lw}" y="${y + 3}" width="${12 * cw}" height="${rh - 6}" fill="${c}" fill-opacity="${out || bad ? .04 : .1}"/>`;
+    const label = narrow ? (bad ? '?' : hex(ids[i])) : nd.name.slice(0, 22);
+    o += `<text x="${lw - 10}" y="${y + rh / 2 - (narrow ? -5 : 2)}" text-anchor="end" font-weight="800" fill="${out ? 'var(--muted)' : c}">${esc(label)}</text>`;
+    if (!narrow) o += `<text x="${lw - 10}" y="${y + rh / 2 + 16}" text-anchor="end" class="m mu" font-size="13">${bad ? 'bad ID' : 'ID ' + hex(ids[i])}</text>`;
+    const end = bad ? 0 : out ? lost[i] + 1 : n, sent = cols.map(k => k.sent[i]);
+    if (end) o += `<path d="${trace(sent, 0, end, y)}" fill="none" stroke="${c}" stroke-width="3"/>`;
+    if (out && n > end) o += `<path d="${trace(cols.map(k => k.bus), end, n, y)}" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="5 5"/>`;
+    for (let k = 0; k < end; k++) o += `<text x="${x(k) + cw / 2}" y="${y + rh / 2 + 5}" text-anchor="middle" class="m halo">${sent[k]}</text>`;
+    if (out) o += `<rect x="${x(lost[i]) + 2}" y="${y + 4}" width="${cw - 4}" height="${rh - 8}" fill="none" stroke="${c}" stroke-width="3" rx="4"/>`;
+  });
+  const y = top + N * rh + gap;
+  o += `<rect x="${lw}" y="${y + 3}" width="${12 * cw}" height="${rh - 6}" fill="var(--ink)" fill-opacity=".06"/>`;
+  o += `<text x="${lw - 10}" y="${y + rh / 2 + 5}" text-anchor="end" font-weight="800">bus</text>`;
+  if (n) o += `<path d="${trace(cols.map(k => k.bus), 0, n, y)}" fill="none" stroke="var(--ink)" stroke-width="4"/>`;
+  cols.forEach((k, c) => { o += `<text x="${x(c) + cw / 2}" y="${y + rh / 2 + 5}" text-anchor="middle" class="m halo">${k.bus}</text>`; });
+  s.innerHTML = o;
+}
+
+function arbText() {
+  const {ids, lost, cols} = arbRun(), n = cols.length, nm = i => arb.nodes[i].name || hex(ids[i]);
+  const all = arb.nodes.map((_, i) => i).filter(i => ids[i] !== null);
+  const alive = all.filter(i => lost[i] < 0);
+  arb.nodes.forEach((_, i) => {
+    const el = $(`a${i}-st`);
+    if (el) el.textContent = ids[i] === null ? 'enter an ID from 000 to 7FF' : lost[i] >= 0 ? `lost at ${lost[i] ? 'ID bit ' + (11 - lost[i]) : 'SOF'}: listens` : n === 12 ? (alive.length > 1 ? 'collides: shared ID' : 'wins the bus') : n ? 'sending' : 'frame queued';
+  });
+  if (!all.length) return 'Add a node with an ID to start.';
+  if (!n) return 'Every node has a frame queued and the bus is idle. Press Next bit: all of them start with SOF, a dominant 0.';
+  const c = n - 1, out = all.filter(i => lost[i] === c);
+  let s = `${c ? 'ID bit ' + (11 - c) : 'SOF'}: the bus reads ${cols[c].bus}. `;
+  if (out.length) s += `${list(out.map(nm))} sent 1 but read 0, so ${out.length > 1 ? 'they stop and listen' : 'it stops and listens'}. `;
+  if (n < 12) return s + `Still sending: ${list(alive.map(nm))}.`;
+  if (alive.length === 1) return s + `${nm(alive[0])} (${hex(ids[alive[0]])}) owns the bus and never noticed a contest. The others retry when its frame ends: no bit was wasted.`;
+  return s + `${list(alive.map(nm))} share an ID: both win arbitration and corrupt each other in the data field. IDs on a bus must be unique.`;
+}
+
+function arbUpdate() { drawArb(); $('arb-status').textContent = arbText(); }
+function arbNodes() {
+  $('arb-nodes').innerHTML = arb.nodes.map((nd, i) => `<div class="node" style="--c:${col(i)}"><span class="sw"></span>
+    <input id="a${i}-name" data-i="${i}" data-k="name" value="${esc(nd.name)}" aria-label="Node ${i + 1} name">
+    <input id="a${i}-id" class="w-id" data-i="${i}" data-k="id" value="${esc(nd.id)}" aria-label="Node ${i + 1} ID, hex"${parseId(nd.id) === null ? ' aria-invalid="true"' : ''}>
+    <button class="x" type="button" data-del="${i}" aria-label="Remove node ${i + 1}">×</button>
+    <span class="chip" id="a${i}-st"></span></div>`).join('');
+  arbUpdate();
+}
+const step = d => { arb.n = Math.max(0, Math.min(12, arb.n + d)); arbUpdate(); };
+const stop = () => { clearInterval(timer); timer = null; $('arb-play').textContent = 'Play'; };
+
+function analyse() {
+  const tau = 1000 / plan.rate;
+  const fr = plan.frames.map((f, i) => ({...f, i, idv: parseId(f.id), C: (55 + 10 * bytes(f.s)) * tau, Tu: +f.T * 1000, Du: +f.D * 1000, Ju: Math.max(0, +f.J || 0)}));
+  const counts = {};
+  fr.forEach(f => { if (f.idv !== null) counts[f.idv] = (counts[f.idv] || 0) + 1; });
+  fr.forEach(f => { f.dup = f.idv !== null && counts[f.idv] > 1; f.valid = f.idv !== null && f.Tu > 0 && f.Du > 0 && !f.dup; });
+  const ok = fr.filter(f => f.valid);
+  const big = ok.reduce((m, f) => !m || f.C > m.C ? f : m, null), B = big ? big.C : 0;
+  const U = ok.reduce((a, f) => a + f.C / f.Tu, 0);
+  for (const f of ok) {
+    f.hp = ok.filter(k => k.idv < f.idv);
+    const it = [{w: B, terms: []}];
+    let w = B;
+    f.R = Infinity;
+    for (let k = 0; k < 500; k++) {
+      const terms = f.hp.map(h => ({h, n: Math.ceil((w + h.Ju + tau) / h.Tu)}));
+      const nw = B + terms.reduce((a, t) => a + t.n * t.h.C, 0);
+      it.push({w: nw, terms});
+      if (Math.abs(nw - w) < 1e-6) { f.R = f.Ju + nw + f.C; f.w = nw; break; }
+      if (nw > 1e7) break;
+      w = nw;
+    }
+    f.it = it;
+  }
+  return {tau, fr, ok, big, B, U};
+}
+
+function simulate(A) {
+  const {ok, tau} = A;
+  if (!ok.length) return {tx: [], obs: {}, ph: {}};
+  const sel = ok.find(f => f.i === plan.sel) || ok[0], ph = {};
+  const lp = ok.filter(f => f.idv > sel.idv), b = lp.reduce((m, f) => !m || f.C > m.C ? f : m, null);
+  ok.forEach(f => { ph[f.i] = plan.phase === 'worst' && b && f !== b ? tau : 0; });
+  const Hz = Math.min(2e6, Math.max(plan.win * 1000, 3 * Math.max(...ok.map(f => f.Tu))));
+  const rel = [];
+  for (const f of ok) for (let t = ph[f.i]; t < Hz && rel.length < 40000; t += f.Tu) rel.push({f, t});
+  rel.sort((a, c) => a.t - c.t);
+  const pend = [], tx = [], obs = {};
+  let t = 0, k = 0;
+  while ((k < rel.length || pend.length) && t < Hz * 2) {
+    if (!pend.length) t = Math.max(t, rel[k].t);
+    while (k < rel.length && rel[k].t <= t) pend.push(rel[k++]);
+    pend.sort((a, c) => a.f.idv - c.f.idv || a.t - c.t);
+    const j = pend.shift(), end = t + j.f.C;
+    tx.push({f: j.f, rel: j.t, start: t, end});
+    obs[j.f.i] = Math.max(obs[j.f.i] || 0, end - j.t);
+    t = end;
+  }
+  return {tx, obs, ph, sel};
+}
+
+function drawTl(A, S) {
+  const s = $('tl-svg'), W = s.clientWidth, narrow = W < 520;
+  const lanes = [...A.ok].sort((a, b) => a.idv - b.idv);
+  const lw = narrow ? 58 : 170, lh = 34, top = 6, H = top + (lanes.length + 1) * lh + 44;
+  $('tl-fig').style.height = H + 'px';
+  const span = plan.win * 1000, x = t => lw + (W - lw - 8) * Math.min(t, span) / span;
+  const ly = j => top + (j + 1) * lh;
+  let o = `<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="var(--muted)" stroke-width="2.5" stroke-opacity=".55"/></pattern></defs>`;
+  const st = [5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000].find(v => span / v <= (narrow ? 4 : 10)) || 50000;
+  for (let t = 0; t <= span + 1e-9; t += st) {
+    o += `<line x1="${x(t)}" y1="${top}" x2="${x(t)}" y2="${H - 34}" stroke="var(--line)"/>`;
+    o += `<text x="${x(t)}" y="${H - 14}" text-anchor="middle" class="mu">${t >= 1000 ? t / 1000 + ' ms' : t + ' µs'}</text>`;
+  }
+  o += `<text x="${lw - 10}" y="${top + lh / 2 + 5}" text-anchor="end" font-weight="800">bus</text>`;
+  lanes.forEach((f, j) => {
+    const name = narrow ? hex(f.idv) : f.name.slice(0, 22);
+    o += `<text x="${lw - 10}" y="${ly(j) + lh / 2 + 5}" text-anchor="end" font-weight="${f.i === plan.sel ? 800 : 600}" fill="${col(f.i)}">${esc(name)}</text>`;
+  });
+  for (const t of S.tx) {
+    if (t.rel >= span) continue;
+    const j = lanes.indexOf(t.f), c = col(t.f.i), y = ly(j);
+    if (t.start > t.rel) o += `<rect x="${x(t.rel)}" y="${y + 8}" width="${x(t.start) - x(t.rel)}" height="${lh - 16}" fill="url(#hatch)" stroke="${c}" stroke-opacity=".5"/>`;
+    o += `<path d="M${x(t.rel) - 5} ${y + 1}h10l-5 7z" fill="${c}"/>`;
+    if (t.start >= span) continue;
+    const w = x(t.end) - x(t.start);
+    o += `<rect x="${x(t.start)}" y="${y + 6}" width="${w}" height="${lh - 12}" fill="${c}" rx="3"/>`;
+    o += `<rect x="${x(t.start)}" y="${top + 5}" width="${w}" height="${lh - 10}" fill="${c}" stroke="var(--bg)" rx="3"/>`;
+    if (w > 46) o += `<text x="${x(t.start) + w / 2}" y="${top + lh / 2 + 5}" text-anchor="middle" class="m" font-size="12" fill="var(--bg)">${hex(t.f.idv)}</text>`;
+  }
+  const first = S.tx.find(t => S.sel && t.f === S.sel);
+  if (first && first.end <= span) {
+    const j = lanes.indexOf(first.f), y = ly(j) + lh - 2, label = `R = ${us(first.end - first.rel)}`;
+    const right = x(first.end) + 8 + label.length * 8 < W;
+    o += `<text x="${right ? x(first.end) + 8 : x(first.rel) - 8}" y="${ly(j) + lh / 2 + 5}" text-anchor="${right ? 'start' : 'end'}" font-weight="800" class="halo">${label}</text>`;
+    o += `<line x1="${x(first.rel)}" y1="${y}" x2="${x(first.end)}" y2="${y}" stroke="var(--ink)" stroke-width="2"/>`;
+  }
+  s.innerHTML = o;
+}
+
+function planRows() {
+  const A = analyse();
+  $('plan-body').innerHTML = A.fr.map(f => `<tr id="f${f.i}-row">
+    <td><input type="radio" name="sel" id="f${f.i}-sel" data-sel="${f.i}" aria-label="Analyse ${esc(f.name)}"${f.i === plan.sel ? ' checked' : ''}></td>
+    <td><input id="f${f.i}-name" class="w-name" data-i="${f.i}" data-k="name" value="${esc(f.name)}" aria-label="Frame name" style="border-color:${col(f.i)}"></td>
+    <td><input id="f${f.i}-id" class="w-id" data-i="${f.i}" data-k="id" value="${esc(f.id)}" aria-label="ID in hex"></td>
+    <td class="n"><input id="f${f.i}-s" class="w-num" data-i="${f.i}" data-k="s" value="${esc(f.s)}" inputmode="numeric" aria-label="Data bytes, 0 to 8"></td>
+    <td class="n"><input id="f${f.i}-T" class="w-num" data-i="${f.i}" data-k="T" value="${esc(f.T)}" inputmode="decimal" aria-label="Period in ms"></td>
+    <td class="n"><input id="f${f.i}-D" class="w-num" data-i="${f.i}" data-k="D" value="${esc(f.D)}" inputmode="decimal" aria-label="Deadline in ms"></td>
+    <td class="n"><input id="f${f.i}-J" class="w-num" data-i="${f.i}" data-k="J" value="${esc(f.J)}" inputmode="decimal" aria-label="Queuing jitter in µs"></td>
+    <td class="n" id="f${f.i}-C"></td><td class="n" id="f${f.i}-R"></td><td class="n" id="f${f.i}-O"></td><td id="f${f.i}-V"></td>
+    <td><button class="x" type="button" data-fdel="${f.i}" aria-label="Remove ${esc(f.name)}">×</button></td></tr>`).join('');
+  planUpdate();
+}
+
+function planUpdate() {
+  const A = analyse(), S = simulate(A);
+  for (const f of A.fr) {
+    $(`f${f.i}-row`).className = f.i === plan.sel ? 'sel' : '';
+    $(`f${f.i}-id`).setAttribute('aria-invalid', f.idv === null || f.dup);
+    $(`f${f.i}-T`).setAttribute('aria-invalid', !(f.Tu > 0));
+    $(`f${f.i}-D`).setAttribute('aria-invalid', !(f.Du > 0));
+    $(`f${f.i}-C`).textContent = us(f.C);
+    $(`f${f.i}-R`).textContent = f.valid ? us(f.R) : '–';
+    $(`f${f.i}-O`).textContent = f.valid ? us(S.obs[f.i]) : '–';
+    const v = $(`f${f.i}-V`);
+    v.className = f.valid && f.R <= f.Du ? 'ok' : 'bad';
+    v.textContent = !f.valid ? (f.dup ? 'shared ID' : 'check inputs') : f.R <= f.Du ? 'meets D' : 'misses D';
+  }
+  $('sum-u').textContent = (A.U * 100).toFixed(1) + ' %';
+  $('sum-bar').style.width = Math.min(100, A.U * 100) + '%';
+  $('sum-b').textContent = us(A.B);
+  $('sum-bn').textContent = A.big ? A.big.name : '';
+  const met = A.ok.filter(f => f.R <= f.Du).length;
+  $('sum-m').textContent = `${met} of ${A.fr.length}`;
+  $('sum-mn').textContent = A.U >= 1 ? 'the bus is overloaded: lower IDs starve the rest' : met === A.fr.length ? 'every frame meets its deadline' : 'frames miss: lower their IDs or the load';
+  drawTl(A, S);
+  work(A);
+  try { localStorage.setItem('can-explorer', JSON.stringify(plan)); } catch (e) {}
+}
+
+function work(A) {
+  const f = A.ok.find(k => k.i === plan.sel);
+  if (!f) { $('work').textContent = 'Pick a frame with a valid ID, period and deadline.'; return; }
+  const t = A.tau, L = [];
+  L.push(`${f.name} (${hex(f.idv)}): ${bytes(f.s)} byte${bytes(f.s) === 1 ? '' : 's'}, C = (55 + 10·${bytes(f.s)})·${t} µs = ${us(f.C)}`);
+  L.push(`B_max = ${us(A.B)} (${A.big.name}, the longest frame on the bus)`);
+  L.push(`higher priority: ${f.hp.length ? f.hp.map(h => `${h.name} (${hex(h.idv)})`).join(', ') : 'none'}`);
+  f.it.slice(0, 12).forEach((s, n) => {
+    const sum = s.terms.filter(x => x.n).map(x => `${x.n}·${Math.round(x.h.C * 10) / 10}`).join(' + ');
+    L.push(n ? `w${SUB(n)} = ${sum ? Math.round(A.B * 10) / 10 + ' + ' + sum + ' = ' : ''}${us(s.w)}${Math.abs(s.w - f.it[n - 1].w) < 1e-6 ? '   converged' : ''}` : `w${SUB(0)} = B_max = ${us(s.w)}`);
+  });
+  if (f.it.length > 12) L.push('…');
+  L.push(isFinite(f.R) ? `R = J + w + C = ${f.Ju} + ${Math.round(f.w * 10) / 10} + ${Math.round(f.C * 10) / 10} = ${us(f.R)} ${f.R <= f.Du ? '≤' : '>'} D = ${ms(f.D)}: ${f.R <= f.Du ? 'meets' : 'misses'}` : 'w grows without bound: the bus is overloaded for this frame');
+  $('work').textContent = L.join('\n');
+}
+
+function save() { return {arb, plan}; }
+function start(d) {
+  if (d && d.plan) { plan = d.plan; arb = d.arb || arb; } else {
+    try { const p = JSON.parse(localStorage.getItem('can-explorer')); if (p && Array.isArray(p.frames)) plan = {...plan, ...p}; } catch (e) {}
+  }
+  $('plan-rate').value = String(plan.rate);
+  $('tl-phase').value = plan.phase;
+  $('tl-win').value = String(plan.win);
+  if (arb.n === 0 && !(d && d.arb)) arb.n = 6;
+  arbNodes();
+  planRows();
+}
+
+$('arb-next').onclick = () => { stop(); step(1); };
+$('arb-back').onclick = () => { stop(); step(-1); };
+$('arb-reset').onclick = () => { stop(); arb.n = 0; arbUpdate(); };
+$('arb-play').onclick = () => {
+  if (timer) return stop();
+  if (arb.n >= 12) arb.n = 0;
+  $('arb-play').textContent = 'Pause';
+  step(1);
+  timer = setInterval(() => { if (arb.n >= 12) stop(); else step(1); }, 700);
+};
+$('arb-fig').onkeydown = e => {
+  if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); stop(); step(1); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); stop(); step(-1); }
+};
+$('arb-preset').onchange = e => {
+  stop();
+  const v = e.target.value;
+  arb.nodes = v === 'plan' ? plan.frames.slice(0, 8).map(f => ({name: f.name, id: f.id})) : ARB[v].map(([name, id]) => ({name, id}));
+  arb.n = 0;
+  arbNodes();
+};
+$('arb-add').onclick = () => {
+  if (arb.nodes.length >= 8) return;
+  arb.nodes.push({name: `node ${arb.nodes.length + 1}`, id: (0x200 + arb.nodes.length * 0x40).toString(16).toUpperCase()});
+  arbNodes();
+};
+$('arb-nodes').oninput = e => {
+  const i = +e.target.dataset.i, k = e.target.dataset.k;
+  if (!k) return;
+  arb.nodes[i][k] = e.target.value;
+  if (k === 'id') e.target.setAttribute('aria-invalid', parseId(e.target.value) === null);
+  arbUpdate();
+};
+$('arb-nodes').onclick = e => {
+  const d = e.target.dataset.del;
+  if (d === undefined) return;
+  arb.nodes.splice(+d, 1);
+  arbNodes();
+};
+$('plan-preset').onchange = e => { plan.frames = copy(PLANS[e.target.value]); plan.sel = 0; planRows(); };
+$('plan-rate').onchange = e => { plan.rate = +e.target.value; planUpdate(); };
+$('tl-phase').onchange = e => { plan.phase = e.target.value; planUpdate(); };
+$('tl-win').onchange = e => { plan.win = +e.target.value; planUpdate(); };
+$('plan-add').onclick = () => {
+  plan.frames.push(F(`frame ${plan.frames.length + 1}`, (0x300 + plan.frames.length * 0x10).toString(16).toUpperCase(), 8, 50, 50));
+  planRows();
+};
+$('plan-body').oninput = e => {
+  const t = e.target;
+  if (t.dataset.sel !== undefined) { plan.sel = +t.dataset.sel; return planUpdate(); }
+  if (!t.dataset.k) return;
+  plan.frames[+t.dataset.i][t.dataset.k] = t.value;
+  planUpdate();
+};
+$('plan-body').onclick = e => {
+  const d = e.target.dataset.fdel;
+  if (d === undefined || plan.frames.length < 2) return;
+  plan.frames.splice(+d, 1);
+  if (plan.sel >= plan.frames.length) plan.sel = 0;
+  planRows();
+};
+const arbObs = new ResizeObserver(() => drawArb());
+arbObs.observe($('arb-fig'));
+const tlObs = new ResizeObserver(() => { const A = analyse(); drawTl(A, simulate(A)); });
+tlObs.observe($('tl-fig'));
+window.claude?.hot?.snapshot?.(save);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
