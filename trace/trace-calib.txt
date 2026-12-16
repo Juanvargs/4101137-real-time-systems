@@ -1,0 +1,42 @@
+Zephyr CTF trace  (20523 events, 6 threads, 1942.151ms span)
+t0 = 27648.616ms   t1 = 29590.767ms
+
+states: █=run  ▓=ready  ▒=blocked  ░=sleep  —=susp
+
+               0                                                              1942.151ms
+THREAD         |.........|.........|.........|.........|.........|.........|.........|..
+console_tid    ██████████████████▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+sampling_tid   ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒█▒▒▒█▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒█▒▒▒█▒▒▒█▒▒▒▒▒▒▒█▒▒
+control_tid    ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒█▒▒▒▒▒▒
+telemetry_tid                                              ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+display_tid     ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+tracing_thread ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+
+Threads
+  handle      name               prio  stack_base   stack_sz
+  0x3fc94680  console_tid                                   
+  0x3fc94960  sampling_tid                                  
+  0x3fc948a8  control_tid                                   
+  0x3fc94738  telemetry_tid                                 
+  0x3fc947f0  display_tid                                   
+  0x3fc94b28  tracing_thread                                
+
+Event counts
+     3388  thread_switched_out
+     2249  gpio_port_clear_bits_raw_enter
+     2244  gpio_port_clear_bits_raw_exit
+     2121  gpio_port_set_bits_raw_enter
+     2118  gpio_port_set_bits_raw_exit
+     1865  thread_switched_in
+     1790  thread_sched_ready
+     1634  isr_enter
+     1493  thread_sched_pend
+      279  thread_sleep_ticks_exit
+      279  thread_sleep_ticks_enter
+      189  thread_busy_wait_exit
+      189  thread_busy_wait_enter
+      139  semaphore_give_enter
+      139  semaphore_give_exit
+      137  semaphore_take_exit
+      135  semaphore_take_enter
+      135  semaphore_take_blocking
